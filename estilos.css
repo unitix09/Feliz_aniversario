@@ -1,0 +1,117 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #feada6, #f5efef);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Fondo degradado suave */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- CAPA DE LA LLUVIA DE FONDO --- */
+#lluvia-contenedor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* Para que la lluvia no impida hacer clics */
+    z-index: 1; /* Detrás de la tarjeta */
+}
+
+/* Cada gota (texto o corazón) cayendo */
+.elemento-caida {
+    position: absolute;
+    top: -40px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: bold;
+    user-select: none;
+    animation: caer linear forwards;
+    text-shadow: 0 2px 5px rgba(214, 51, 132, 0.3);
+}
+
+/* Animación de caída hacia abajo */
+@keyframes caer {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0.2;
+    }
+}
+
+/* --- TARJETA CENTRAL --- */
+.contenedor {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(214, 51, 132, 0.25);
+    text-align: center;
+    max-width: 380px;
+    width: 90%;
+    z-index: 10; /* Encima de la lluvia */
+    backdrop-filter: blur(8px);
+    position: relative;
+}
+
+.corazon-icono {
+    font-size: 65px;
+    cursor: pointer;
+    display: inline-block;
+    animation: latido 1.2s infinite alternate;
+    transition: transform 0.3s ease;
+}
+
+.corazon-icono:hover {
+    transform: scale(1.25);
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+}
+
+h1 {
+    color: #c9184a;
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+.instruccion {
+    color: #666;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.carta-oculta {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #fff0f3;
+    border-radius: 15px;
+    border: 2px dashed #ff4d6d;
+    animation: aparecer 0.8s ease-in-out forwards;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
